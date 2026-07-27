@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="Poppins,Inter,system-ui,sans-serif">
+<rect width="640" height="400" fill="#F7F1E7"/>
+<rect x="0" y="0" width="640" height="8" fill="#9F703D"/>
+<rect x="44" y="52" width="252" height="300" rx="6" fill="#fff" stroke="#E6DAC6"/>
+<rect x="70" y="84" width="150" height="15" rx="3" fill="#7C5526"/>
+<rect x="70" y="110" width="196" height="8" rx="3" fill="#8A7A66" opacity=".55"/>
+<rect x="70" y="140" width="200" height="6" rx="3" fill="#3A2E20" opacity=".22"/><rect x="70" y="157" width="186" height="6" rx="3" fill="#3A2E20" opacity=".22"/><rect x="70" y="174" width="204" height="6" rx="3" fill="#3A2E20" opacity=".22"/><rect x="70" y="191" width="160" height="6" rx="3" fill="#3A2E20" opacity=".22"/><rect x="70" y="208" width="196" height="6" rx="3" fill="#3A2E20" opacity=".22"/><rect x="70" y="225" width="176" height="6" rx="3" fill="#3A2E20" opacity=".22"/><rect x="70" y="242" width="120" height="6" rx="3" fill="#3A2E20" opacity=".22"/>
+<rect x="70" y="272" width="200" height="14" rx="3" fill="#9F703D" opacity=".85"/>
+<rect x="70" y="292" width="200" height="10" rx="2" fill="#fff" stroke="#E6DAC6" stroke-width=".6"/><rect x="70" y="307" width="200" height="10" rx="2" fill="#EFE4D3" stroke="#E6DAC6" stroke-width=".6"/><rect x="70" y="322" width="200" height="10" rx="2" fill="#fff" stroke="#E6DAC6" stroke-width=".6"/><rect x="70" y="337" width="200" height="10" rx="2" fill="#EFE4D3" stroke="#E6DAC6" stroke-width=".6"/>
+<text x="352" y="80" font-size="21" font-weight="600" fill="#2B2015">Análisis financiero</text>
+<text x="352" y="104" font-size="13.5" fill="#8A7A66">Enero – junio 2026 · diagnóstico</text>
+<rect x="372" y="242" width="24" rx="3" height="58" fill="#C89A5B"/><rect x="410" y="216" width="24" rx="3" height="84" fill="#9F703D"/><rect x="448" y="196" width="24" rx="3" height="104" fill="#7C5526"/><rect x="486" y="228" width="24" rx="3" height="72" fill="#C89A5B"/><rect x="524" y="208" width="24" rx="3" height="92" fill="#9F703D"/><rect x="562" y="260" width="24" rx="3" height="40" fill="#E6DAC6"/>
+<line x1="366" y1="302" x2="600" y2="302" stroke="#E6DAC6" stroke-width="2"/>
+<rect x="352" y="330" rx="9" width="47" height="18" fill="#9F703D"/><text x="375" y="343" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle" letter-spacing=".6">DOCX</text><rect x="410" y="330" rx="9" width="39" height="18" fill="#7C5526"/><text x="429" y="343" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle" letter-spacing=".6">PDF</text>
+</svg>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anlevain · Centro del proyecto</title>
+<meta name="description" content="Centro del proyecto Anlevain: sitio web, finanzas, operación diaria, marca y diseño del stand — todo en un solo lugar.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --cream:#F7F1E7; --cream-2:#EFE4D3; --paper:#FFFDF8; --brand:#9F703D; --brand-dark:#7C5526;
+  --cocoa:#2B2015; --ink:#3A2E20; --muted:#8A7A66; --line:#E6DAC6; --gold:#C89A5B;
+  --ok:#4C7A4C; --warn:#B5842E; --stop:#B5482E;
+  --bg:#F7F1E7; --card:#FFFDF8; --bar:rgba(247,241,231,.88);
+  --radius:16px; --radius-sm:11px; --shadow:0 8px 26px rgba(43,32,21,.08); --shadow-lg:0 16px 44px rgba(43,32,21,.14);
+  --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --cream:#171310; --cream-2:#221A14; --paper:#1E1813; --brand:#C89A5B; --brand-dark:#E0B87C;
+  --cocoa:#F3E9DA; --ink:#E4D8C6; --muted:#A2917C; --line:#33291F; --gold:#C89A5B;
+  --bg:#141110; --card:#1E1813; --bar:rgba(20,17,16,.9);
+  --shadow:0 8px 26px rgba(0,0,0,.4); --shadow-lg:0 16px 44px rgba(0,0,0,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+img{max-width:100%;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-dark)}
+h1,h2,h3,h4{color:var(--cocoa);line-height:1.22;font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- App bar ---------- */
+.appbar{position:sticky;top:0;z-index:120;background:var(--bar);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand .mark{width:30px;height:30px;flex-shrink:0}
+.brand b{font-size:18px;font-weight:600;color:var(--cocoa);letter-spacing:-.02em}
+.brand b i{font-style:normal;color:var(--brand)}
+.brand small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;line-height:1.1;margin-top:1px}
+.tabs{display:flex;gap:2px;margin-left:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:9px;white-space:nowrap;font-weight:500;transition:.15s}
+.tabs a:hover{background:var(--cream-2);color:var(--cocoa)}
+.tabs a.on{background:var(--brand);color:#fff}
+html[data-theme="dark"] .tabs a.on{color:#191310}
+.acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.search{position:relative}
+.search input{font-family:inherit;font-size:13.5px;padding:8px 12px 8px 32px;width:170px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);outline:none;transition:.18s}
+.search input:focus{width:220px;border-color:var(--brand)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45;pointer-events:none}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font-family:inherit;font-size:11.5px;font-weight:600;padding:6px 10px;border:none;background:none;color:var(--muted);cursor:pointer;transition:.15s}
+.seg button.on{background:var(--brand);color:#fff}
+html[data-theme="dark"] .seg button.on{color:#191310}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;transition:.15s}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+html[data-theme="dark"] .sun{display:none}
+html[data-theme="light"] .moon{display:none}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:78px;padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:26px}
+.sec-head .count{font-size:12px;color:var(--muted);background:var(--cream-2);padding:3px 9px;border-radius:999px;font-weight:600}
+.sec-sub{color:var(--muted);font-size:14.5px;max-width:62ch;margin-bottom:22px}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:44px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.hero h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 12px;max-width:19ch}
+.hero p{color:var(--muted);font-size:16.5px;max-width:66ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 17px}
+.stat .n{font-size:29px;font-weight:700;color:var(--brand);letter-spacing:-.02em;line-height:1}
+.stat .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-top:7px}
+.stat.hi{background:linear-gradient(140deg,var(--brand),var(--brand-dark));border-color:transparent}
+.stat.hi .n{color:#fff}
+.stat.hi .l{color:rgba(255,255,255,.82)}
+html[data-theme="dark"] .stat.hi .n,html[data-theme="dark"] .stat.hi .l{color:#191310}
+html[data-theme="dark"] .stat.hi .l{opacity:.75}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
+.thumb{background:var(--cream-2);border-bottom:1px solid var(--line);aspect-ratio:16/10;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.tag{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);align-self:flex-start}
+.card h3{font-size:16.5px}
+.card p{font-size:13.8px;color:var(--muted);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:11px;border-top:1px solid var(--line)}
+.go{font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.loc{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:var(--cream-2);color:var(--muted)}
+.pill.local{background:#F2E6D2;color:#8A6B2E}
+html[data-theme="dark"] .pill.local{background:#33291F;color:var(--gold)}
+
+/* ---------- Stand ---------- */
+.stand-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.stand-svg{width:100%;height:auto;display:block;border-radius:10px;background:#f2ede3}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin-top:20px}
+.legend div{border-left:3px solid var(--gold);padding-left:12px}
+.legend b{display:block;font-size:13.5px;color:var(--cocoa)}
+.legend span{font-size:12.8px;color:var(--muted)}
+
+/* ---------- Timeline ---------- */
+.tl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14px}
+.tl thead th{background:var(--brand);color:#fff;text-align:left;padding:11px 15px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+html[data-theme="dark"] .tl thead th{color:#191310}
+.tl td{padding:12px 15px;border-top:1px solid var(--line);vertical-align:top}
+.tl tbody tr:nth-child(even){background:var(--cream-2)}
+.tl .date{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--brand);font-weight:600}
+.tl .what{font-weight:600;color:var(--cocoa)}
+.tl .out{color:var(--muted);font-size:13.2px}
+.tl tfoot td{padding:11px 15px;border-top:2px solid var(--brand);font-size:12.8px;color:var(--muted);background:var(--card)}
+
+/* ---------- Board ---------- */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.col>h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.d-ok{background:var(--ok)}.d-go{background:var(--brand)}.d-stop{background:var(--stop)}.d-wait{background:var(--warn)}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:var(--bg);overflow:hidden}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;padding:10px 12px;font-size:13.8px;font-weight:600;color:var(--cocoa);list-style:none;display:flex;gap:8px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";color:var(--brand);font-weight:700;transition:transform .18s;display:inline-block;line-height:1.35}
+details[open] summary::before{transform:rotate(90deg)}
+details .in{padding:0 12px 12px 30px;font-size:13px;color:var(--muted)}
+details .in ul{margin:7px 0 0;padding-left:15px}
+details .in li{margin-bottom:4px}
+
+/* ---------- Misc ---------- */
+.note{background:var(--cream-2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:13px 16px;font-size:13.5px;color:var(--muted);margin-top:18px}
+.note b{color:var(--cocoa)}
+.empty{display:none;text-align:center;color:var(--muted);padding:34px 0;font-size:14.5px}
+body.searching .empty.show{display:block}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.8px}
+footer a{font-weight:600}
+[hidden]{display:none !important}
+@media(max-width:860px){.tabs{display:none}.search input{width:130px}}
+@media(max-width:560px){.bar{height:auto;padding:10px 0;flex-wrap:wrap}.hero h1{font-size:28px}}
+</style>
+</head>
+<body id="top">
+
+<header class="appbar">
+  <div class="wrap bar">
+    <a class="brand" href="#resumen">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#9F703D"/>
+        <circle cx="14" cy="15" r="3.1" fill="#F7F1E7"/><circle cx="26" cy="17" r="2.4" fill="#F7F1E7"/>
+        <circle cx="19" cy="26" r="2.7" fill="#F7F1E7"/><circle cx="27" cy="26" r="1.7" fill="#F7F1E7"/>
+        <circle cx="13" cy="24" r="1.5" fill="#F7F1E7"/>
+      </svg>
+      <span><b>an<i>.</i>levain</b><small data-i18n="brand.sub">Centro del proyecto</small></span>
+    </a>
+    <nav class="tabs" id="tabs">
+      <a href="#resumen" data-i18n="nav.overview">Resumen</a>
+      <a href="#sitio" data-i18n="nav.web">Sitio y pedidos</a>
+      <a href="#finanzas" data-i18n="nav.finance">Finanzas</a>
+      <a href="#operacion" data-i18n="nav.ops">Operación</a>
+      <a href="#marca" data-i18n="nav.brand">Marca</a>
+      <a href="#stand" data-i18n="nav.stand">Stand</a>
+      <a href="#linea" data-i18n="nav.timeline">Línea de tiempo</a>
+      <a href="#estado" data-i18n="nav.status">Estado</a>
+    </nav>
+    <div class="acts">
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar…" data-i18n-ph="search.ph" aria-label="Buscar recursos">
+      </div>
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button>
+      </div>
+      <button class="icon-btn" id="theme" aria-label="Cambiar tema">
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ RESUMEN ============ -->
+<section id="resumen" class="hero">
+  <span class="eyebrow" data-i18n="hero.eyebrow">Cuenca, Ecuador · galletas de autor</span>
+  <h1 data-i18n="hero.h1">Todo el proyecto Anlevain, en un solo lugar</h1>
+  <p data-i18n="hero.p">Este centro reúne el trabajo hecho para Anlevain: el sitio web público, el rediseño del control de ingresos y gastos, la automatización de las comandas nocturnas, la identidad de la etiqueta y el diseño del stand para ferias. Cada tarjeta enlaza al archivo real — en Drive, en Google Sheets o publicado en la web.</p>
+  <div class="stats">
+    <div class="stat hi"><div class="n">18</div><div class="l" data-i18n="stat.res">Recursos catalogados</div></div>
+    <div class="stat"><div class="n">65</div><div class="l" data-i18n="stat.files">Archivos organizados</div></div>
+    <div class="stat"><div class="n">4</div><div class="l" data-i18n="stat.areas">Áreas de trabajo</div></div>
+    <div class="stat"><div class="n">6</div><div class="l" data-i18n="stat.pages">Páginas del sitio</div></div>
+    <div class="stat"><div class="n">15</div><div class="l" data-i18n="stat.pdv">Puntos de venta</div></div>
+  </div>
+  <div class="note" data-i18n="hero.note"><b>Cómo está organizado:</b> lo navegable (este centro) se publica en GitHub Pages; los archivos internos — hojas de cálculo, informes, la presentación y las notas de trabajo — viven en la carpeta de Drive «Anlevain – Recursos del Proyecto». En esta página no aparece ninguna cifra de dinero: es pública.</div>
+</section>
+
+<!-- ============ SITIO Y PEDIDOS ============ -->
+<section id="sitio">
+  <div class="sec-head"><h2 data-i18n="web.h">Sitio web y pedidos</h2><span class="count">3</span></div>
+  <p class="sec-sub" data-i18n="web.sub">El sitio es una vitrina que empuja al catálogo. Clickeame sigue siendo el único sistema de pedidos: ahí viven los precios y el stock.</p>
+  <div class="grid" data-grid>
+
+    <article class="card" data-s="sitio web público páginas español inglés github pages vitrina">
+      <div class="thumb"><img src="previews/cover-sitio.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.live">Sitio en vivo</span>
+        <h3 data-i18n="c.site.t">Sitio web público</h3>
+        <p data-i18n="c.site.d">Seis páginas — inicio, menú, ocasiones, catering, nosotros y puntos de venta — en español con traducción al inglés integrada. Cada producto lleva al catálogo de pedidos.</p>
+        <div class="card-foot"><a class="go" href="https://daviddlr-lab.github.io/anlevain-website/" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="loc">anlevain-website/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="clickeame catálogo pedidos menú precios stock online">
+      <div class="thumb"><img src="previews/cover-clickeame.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.orders">Pedidos</span>
+        <h3 data-i18n="c.click.t">Catálogo Clickeame</h3>
+        <p data-i18n="c.click.d">El único sistema de pedidos. El sitio web no duplica precios ni inventario: todo enlaza aquí para que solo exista una fuente de verdad.</p>
+        <div class="card-foot"><a class="go" href="https://m.clickeame.app/menu/anlevain" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="loc">clickeame.app</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="repositorio github código fuente pages despliegue">
+      <div class="thumb"><img src="previews/cover-repo.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.code">Código</span>
+        <h3 data-i18n="c.repo.t">Repositorio del sitio</h3>
+        <p data-i18n="c.repo.d">Código fuente del sitio: HTML por página, una hoja de estilos, el diccionario de traducción y las imágenes de producto. Desde aquí se publica.</p>
+        <div class="card-foot"><a class="go" href="https://github.com/daveeedlr/anlevain-website" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="loc">github.com</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ FINANZAS ============ -->
+<section id="finanzas">
+  <div class="sec-head"><h2 data-i18n="fin.h">Finanzas y control</h2><span class="count">5</span></div>
+  <p class="sec-sub" data-i18n="fin.sub">El diagnóstico del archivo de ingresos y gastos, y el libro nuevo que lo reemplaza. Las cifras viven dentro de los documentos, no en esta página.</p>
+  <div class="grid" data-grid>
+
+    <article class="card" data-s="análisis financiero diagnóstico informe word pdf ingresos gastos canales">
+      <div class="thumb"><img src="previews/cover-analisis.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">DOCX · PDF</span>
+        <h3 data-i18n="c.fin.t">Análisis financiero 2026</h3>
+        <p data-i18n="c.fin.d">Diagnóstico de enero a junio: crecimiento por mes, reparto entre venta directa y mayoreo, concentración por punto de venta y por qué el archivo anterior costaba mantener.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/11Il_0qHkDc9rChzzPojMWbdd95R3RVuZ/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="presentación slides deck diapositivas recomendaciones plan de acción">
+      <div class="thumb"><img src="previews/presentacion.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">PPTX · SLIDES</span>
+        <h3 data-i18n="c.pres.t">Presentación 2026</h3>
+        <p data-i18n="c.pres.d">Nueve diapositivas con el mismo diagnóstico en formato de reunión: crecimiento, mezcla de canales, ranking de puntos, riesgos y plan de acción.</p>
+        <div class="card-foot"><a class="go" href="https://docs.google.com/presentation/d/1rd_AZ7bgZtR_YzTf-W_dddo65CcxD9sHCDofuyazs1A/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="libro unificado ventas gastos dashboard google sheets tabla única precios listas revisar">
+      <div class="thumb"><img src="previews/cover-libro-nuevo.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">GOOGLE SHEETS</span>
+        <h3 data-i18n="c.libro.t">Libro unificado 2026</h3>
+        <p data-i18n="c.libro.d">Reemplaza las 29 hojas por una sola tabla de VENTAS y otra de GASTOS, con dashboard automático, precios que se autocompletan y una hoja REVISAR con los casos dudosos de la migración.</p>
+        <div class="card-foot"><a class="go" href="https://docs.google.com/spreadsheets/d/17-6SFZn1RrexByf5oSxALXqknzwb7XUENrJoManURnw/edit" target="_blank" rel="noopener"><span data-i18n="go.sheet">Abrir hoja</span> ↗</a><span class="pill" data-i18n="pill.acct">Cuenta Anlevain</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="libro reorganizado v1 resumen mensual ranking pdv transacciones primera versión">
+      <div class="thumb"><img src="previews/cover-reorganizado.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">XLSX · SHEETS</span>
+        <h3 data-i18n="c.reorg.t">Libro reorganizado (v1)</h3>
+        <p data-i18n="c.reorg.d">El primer rediseño, anterior al libro unificado: resumen mensual, ranking de puntos de venta y una muestra de transacciones. Se conserva como referencia del camino recorrido.</p>
+        <div class="card-foot"><a class="go" href="https://docs.google.com/spreadsheets/d/1Jk6nFMyvhm50w6xIh67n0zKYNJAyaQUqU9rOymh-5F4/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="dashboard gráficos interactivos chart canal mensual html">
+      <div class="thumb"><img src="previews/cover-dashboard.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.interactive">HTML interactivo</span>
+        <h3 data-i18n="c.dash.t">Dashboard 2026</h3>
+        <p data-i18n="c.dash.d">Página con gráficos que se abren en el navegador: ingresos mensuales por canal, reparto entre mayoreo y venta directa, y alertas por punto de venta.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1k0C9rNhRLsCcEivWmGX8eA_Uovzg3e94/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ OPERACIÓN ============ -->
+<section id="operacion">
+  <div class="sec-head"><h2 data-i18n="ops.h">Operación diaria</h2><span class="count">4</span></div>
+  <p class="sec-sub" data-i18n="ops.sub">La rutina nocturna: fotografiar las comandas del día y que las filas se escriban solas en las hojas, para que María Fernanda solo revise.</p>
+  <div class="grid" data-grid>
+
+    <article class="card" data-s="skill comandas automatización nocturna reutilizable reglas precios hojas">
+      <div class="thumb"><img src="previews/cover-skill.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">SKILL</span>
+        <h3 data-i18n="c.skill.t">Skill de comandas</h3>
+        <p data-i18n="c.skill.d">La rutina completa empaquetada: cómo leer una comanda, qué va a inventario y qué a ingresos, los códigos de sabor y los precios de cada punto. Se instala una vez y se reutiliza cada noche.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1LGLlXAr7U7PvSJswktc9O5xA6buMmT1e/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="códigos de cocina abreviaturas sabores comandas imprimible cheat sheet">
+      <div class="thumb"><img src="previews/cover-codigos.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.print">HTML imprimible</span>
+        <h3 data-i18n="c.cod.t">Códigos de cocina</h3>
+        <p data-i18n="c.cod.d">Hoja para pegar en la cocina: la abreviatura de cada sabor y cómo marcar las mini. Escribir «3 NU» en la comanda evita la mitad de los errores de lectura.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1NwvAvln-eYgrchhm8ZPTENlTI_nOt6ef/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="revisión entrada comandas ocr propuesta filas verificación junio">
+      <div class="thumb"><img src="previews/cover-revision.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">MARKDOWN</span>
+        <h3 data-i18n="c.rev.t">Revisión de entrada (8–9 jun)</h3>
+        <p data-i18n="c.rev.d">Las doce comandas de esa noche tal como se leyeron, y las filas propuestas para cada hoja — el paso de revisión antes de escribir nada en vivo.</p>
+        <div class="card-foot"><a class="go" href="https://docs.google.com/document/d/1bdHs4DpfKMHLkcU2LiGZe9W3CUFTabHd3OmkwaVD1MQ/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="filas puntos mayoreo gelatería crank chocolatería tody lorena larriva parador tarqui centro">
+      <div class="thumb"><img src="previews/cover-mayoreo.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">MARKDOWN</span>
+        <h3 data-i18n="c.may.t">Filas de puntos de mayoreo</h3>
+        <p data-i18n="c.may.d">Las filas que van a la pestaña de cada punto — Gelatería, Crank, Chocolatería con sus tres sublocales, Tody y Lorena Larriva — con la regla de qué canal usa qué lista de precios.</p>
+        <div class="card-foot"><a class="go" href="https://docs.google.com/document/d/1EQT8LmmI3C3t3OFKM-IJ9UsFPEND1PSW-p4lDNkkqYU/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ MARCA ============ -->
+<section id="marca">
+  <div class="sec-head"><h2 data-i18n="brand.h">Marca y diseño</h2><span class="count">6</span></div>
+  <p class="sec-sub" data-i18n="brand.sub2">La etiqueta del empaque, la tarjeta de regalo y el stand de feria. Los archivos de imprenta originales se quedan en la carpeta local; en Drive hay copias de referencia.</p>
+  <div class="grid" data-grid>
+
+    <article class="card" data-s="etiqueta final empaque diseño marca packaging">
+      <div class="thumb"><img src="previews/etiqueta-final.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.label">Etiqueta</span>
+        <h3 data-i18n="c.lab.t">Etiqueta final</h3>
+        <p data-i18n="c.lab.d">La versión aprobada de la etiqueta del empaque, después de trazar el logo y ajustar tipografía, ilustración y banda de contacto.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1Dy8DuAG-_klo6c_3gIwyTFowqIjf_Ie7/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/etiqueta/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="etiqueta sangrado bleed imprenta print listo producción">
+      <div class="thumb"><img src="previews/etiqueta-bleed.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.print2">Para imprenta</span>
+        <h3 data-i18n="c.bleed.t">Etiqueta con sangrado</h3>
+        <p data-i18n="c.bleed.d">La misma etiqueta con margen de sangrado, lista para enviar a imprimir. El archivo original a tamaño completo está en la carpeta local.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1RO6MEP_vk6GC4BCmjGVmMGoQXjlIacrv/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/etiqueta/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="tarjeta de regalo giftcard reverso papelería">
+      <div class="thumb"><img src="previews/giftcard.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.paper">Papelería</span>
+        <h3 data-i18n="c.gift.t">Tarjeta de regalo (reverso)</h3>
+        <p data-i18n="c.gift.d">El reverso de la tarjeta que acompaña los pedidos de regalo. Este archivo no se pudo subir a Drive por su tamaño: vive solo en la carpeta local.</p>
+        <div class="card-foot"><span class="loc">marca/tarjetas/</span><span class="pill local" data-i18n="pill.local">Solo local</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="stand pared 3 metros dibujo escala svg feria art bazar cocina ilustración">
+      <div class="thumb"><img src="previews/stand-pared.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">SVG</span>
+        <h3 data-i18n="c.wall.t">Stand: pared de 3 m</h3>
+        <p data-i18n="c.wall.d">El plano a escala de la pared de servicio: lámpara, ventana real de despacho, campana extractora, mueble, repisa y refrigeradora, todo dibujado a línea negra sobre crema.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/19gli96o2lKOFSZDN4o1eve5msSaAW_lD/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/stand/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="prompts imágenes stand generación fotorrealista bloque de estilo feria">
+      <div class="thumb"><img src="previews/prompts-stand.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">MARKDOWN</span>
+        <h3 data-i18n="c.prompt.t">Prompts de imágenes del stand</h3>
+        <p data-i18n="c.prompt.d">El bloque de estilo y los cinco encuadres para generar las imágenes del stand — pared de servicio, pared de fotos y vista aérea — con las correcciones que hicieron falta para que salieran consistentes.</p>
+        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1-yml1eIuHszo5YwUw9AGSvxuN9zgIvcs/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/stand/</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-s="iteraciones etiqueta logo comparaciones tipografía trazado versiones">
+      <div class="thumb"><img src="previews/cover-iteraciones.svg" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag" data-i18n="tag.wip">Proceso</span>
+        <h3 data-i18n="c.iter.t">Iteraciones de etiqueta y logo</h3>
+        <p data-i18n="c.iter.d">Treinta y ocho comparaciones lado a lado — pruebas de tipografía, trazado del logo, ilustración y color — guardadas por si hay que retomar una decisión.</p>
+        <div class="card-foot"><span class="loc">marca/etiqueta/iteraciones/</span><span class="pill local" data-i18n="pill.local">Solo local</span></div>
+      </div>
+    </article>
+
+  </div>
+  <p class="empty" data-i18n="empty">Ningún recurso coincide con la búsqueda.</p>
+</section>
+
+<!-- ============ STAND ============ -->
+<section id="stand">
+  <div class="sec-head"><h2 data-i18n="stand.h">Stand Art Bazar — pared de servicio</h2><a class="go" href="stand.html" style="margin-left:auto"><span data-i18n="stand.full">Ver a pantalla completa</span> ↗</a></div>
+  <p class="sec-sub" data-i18n="stand.sub">El dibujo real, a escala, de la pared de 3 metros. Todo lo dibujado es línea negra sobre panel crema; solo la ventana de despacho, el alféizar de madera y los productos son reales.</p>
+  <div class="stand-wrap">
+    <svg class="stand-svg" role="img" aria-label="Plano a escala de la pared de servicio de 3 metros del stand Anlevain" viewBox="0 0 1540 1240" xmlns="http://www.w3.org/2000/svg" font-family="Futura, 'Century Gothic', 'Trebuchet MS', sans-serif">
+  <defs>
+    <style>
+      .pw-ln { fill: none; stroke: #1b1b1b; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .pw-ln2 { fill: none; stroke: #1b1b1b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .pw-dim { stroke: #9a938a; stroke-width: 2; }
+      .pw-dimtxt { fill: #9a938a; font-size: 26px; }
+    </style>
+  </defs>
+
+  <!-- wall -->
+  <rect x="30" y="30" width="1450" height="1090" fill="#f2ede3" stroke="#2a2a2a" stroke-width="6"/>
+
+  <!-- lamp -->
+  <line class="pw-ln" x1="105" y1="33" x2="105" y2="235"/>
+  <path class="pw-ln" d="M85,235 L65,290 L145,290 L125,235 Z"/>
+  <circle class="pw-ln2" cx="105" cy="308" r="12"/>
+  <line class="pw-ln2" x1="83" y1="330" x2="73" y2="342"/>
+  <line class="pw-ln2" x1="105" y1="336" x2="105" y2="352"/>
+  <line class="pw-ln2" x1="127" y1="330" x2="137" y2="342"/>
+
+  <!-- logo box -->
+  <rect class="pw-ln" x="250" y="140" width="400" height="115" rx="6"/>
+  <text x="450" y="220" text-anchor="middle" font-size="62" letter-spacing="4" fill="#1b1b1b">anlevain</text>
+
+  <!-- window: wood frame, curtain, sill -->
+  <rect x="160" y="340" width="430" height="292" fill="#cdb28a" stroke="#1b1b1b" stroke-width="7"/>
+  <rect x="188" y="366" width="374" height="240" fill="#b3aa9c" stroke="#1b1b1b" stroke-width="4"/>
+  <rect x="145" y="632" width="460" height="24" fill="#cdb28a" stroke="#1b1b1b" stroke-width="6"/>
+
+  <!-- extractor: chimney + hood -->
+  <rect x="745" y="33" width="70" height="377" fill="#f2ede3" stroke="#1b1b1b" stroke-width="7"/>
+  <path d="M665,500 L745,410 L815,410 L895,500 Z" fill="#f2ede3" stroke="#1b1b1b" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="665" y="500" width="230" height="30" fill="#f2ede3" stroke="#1b1b1b" stroke-width="7"/>
+  <circle cx="850" cy="515" r="3.5" fill="#1b1b1b"/>
+  <circle cx="866" cy="515" r="3.5" fill="#1b1b1b"/>
+  <circle cx="882" cy="515" r="3.5" fill="#1b1b1b"/>
+
+  <!-- potted plant on counter, far left -->
+  <path class="pw-ln2" d="M118,655 Q102,614 108,578 M118,655 Q122,608 136,584 M118,655 Q128,624 144,610"/>
+  <path class="pw-ln2" d="M108,578 q-13,-7 -9,-22 q15,-2 17,15 M136,584 q2,-18 18,-20 q5,16 -11,24 M144,610 q12,-12 24,-5 q-2,16 -19,14"/>
+  <path class="pw-ln" d="M96,655 L156,655 L148,700 L104,700 Z"/>
+
+  <!-- countertop -->
+  <rect x="80" y="700" width="800" height="22" fill="#f2ede3" stroke="#1b1b1b" stroke-width="7"/>
+
+  <!-- cabinet body -->
+  <rect class="pw-ln" x="95" y="722" width="770" height="360"/>
+  <rect class="pw-ln2" x="115" y="742" width="215" height="320"/>
+  <circle class="pw-ln2" cx="307" cy="898" r="7"/>
+  <rect class="pw-ln2" x="345" y="742" width="165" height="98"/>
+  <line class="pw-ln2" x1="407" y1="791" x2="447" y2="791"/>
+  <rect class="pw-ln2" x="345" y="848" width="165" height="98"/>
+  <line class="pw-ln2" x1="407" y1="897" x2="447" y2="897"/>
+  <rect class="pw-ln2" x="345" y="954" width="165" height="108"/>
+  <line class="pw-ln2" x1="407" y1="1008" x2="447" y2="1008"/>
+  <rect class="pw-ln2" x="525" y="742" width="320" height="320"/>
+  <circle class="pw-ln2" cx="820" cy="790" r="7"/>
+
+  <!-- sink faucet + soap -->
+  <path class="pw-ln" d="M780,700 L780,640 Q780,602 818,602 L826,602 L826,624"/>
+  <rect class="pw-ln2" x="848" y="656" width="28" height="44" rx="4"/>
+  <path class="pw-ln2" d="M862,656 L862,640 L874,640"/>
+
+  <!-- shelf with jar + bowl -->
+  <rect class="pw-ln" x="920" y="480" width="190" height="14"/>
+  <line class="pw-ln2" x1="938" y1="494" x2="938" y2="516"/>
+  <line class="pw-ln2" x1="1092" y1="494" x2="1092" y2="516"/>
+  <rect class="pw-ln2" x="936" y="392" width="70" height="88" rx="8"/>
+  <rect class="pw-ln2" x="946" y="372" width="50" height="20" rx="6"/>
+  <text x="971" y="444" text-anchor="middle" font-size="12" letter-spacing="0.5" fill="#1b1b1b">GALLETAS</text>
+  <path class="pw-ln2" d="M1018,446 L1102,446 Q1096,480 1060,480 Q1024,480 1018,446 Z"/>
+  <circle class="pw-ln2" cx="1040" cy="436" r="10"/>
+  <circle class="pw-ln2" cx="1062" cy="430" r="10"/>
+  <circle class="pw-ln2" cx="1082" cy="437" r="10"/>
+
+  <!-- tote rail + bag -->
+  <line class="pw-ln" x1="930" y1="580" x2="1110" y2="580"/>
+  <circle class="pw-ln2" cx="930" cy="580" r="6"/>
+  <circle class="pw-ln2" cx="1110" cy="580" r="6"/>
+  <line class="pw-ln2" x1="1020" y1="580" x2="1020" y2="600"/>
+  <path class="pw-ln2" d="M1020,600 L982,692 M1020,600 L1058,692"/>
+  <rect class="pw-ln" x="962" y="692" width="116" height="168" rx="8"/>
+  <text x="1020" y="784" text-anchor="middle" font-size="20" letter-spacing="1" fill="#1b1b1b">anlevain</text>
+
+  <!-- divider -->
+  <line x1="1130" y1="30" x2="1130" y2="1120" stroke="#1b1b1b" stroke-width="7"/>
+
+  <!-- mirror (real convex mirror) -->
+  <circle cx="1305" cy="195" r="86" fill="none" stroke="#1b1b1b" stroke-width="9"/>
+  <circle cx="1305" cy="195" r="70" fill="#cdd3d1" stroke="#1b1b1b" stroke-width="4"/>
+  <line class="pw-ln2" x1="1388" y1="118" x2="1404" y2="102"/>
+  <line class="pw-ln2" x1="1408" y1="160" x2="1428" y2="152"/>
+  <line class="pw-ln2" x1="1352" y1="94" x2="1362" y2="74"/>
+
+  <!-- fridge -->
+  <rect x="1170" y="360" width="260" height="740" rx="28" fill="#f2ede3" stroke="#1b1b1b" stroke-width="8"/>
+  <line class="pw-ln" x1="1170" y1="640" x2="1430" y2="640"/>
+  <rect x="1192" y="596" width="66" height="14" rx="7" fill="#f2ede3" stroke="#1b1b1b" stroke-width="5"/>
+  <rect x="1192" y="662" width="66" height="14" rx="7" fill="#f2ede3" stroke="#1b1b1b" stroke-width="5"/>
+  <rect class="pw-ln2" x="1282" y="428" width="56" height="72"/>
+  <circle class="pw-ln2" cx="1310" cy="450" r="9"/>
+  <path class="pw-ln2" d="M1294,492 Q1310,470 1326,492"/>
+
+  <!-- cookie bags at fridge base -->
+  <rect x="1208" y="1012" width="72" height="94" rx="8" fill="#f2ede3" stroke="#1b1b1b" stroke-width="5"/>
+  <circle class="pw-ln2" cx="1230" cy="1044" r="9"/>
+  <circle class="pw-ln2" cx="1256" cy="1040" r="9"/>
+  <circle class="pw-ln2" cx="1244" cy="1066" r="9"/>
+  <ellipse class="pw-ln2" cx="1244" cy="1090" rx="16" ry="8"/>
+  <rect x="1296" y="1024" width="70" height="82" rx="8" fill="#f2ede3" stroke="#1b1b1b" stroke-width="5"/>
+  <circle class="pw-ln2" cx="1318" cy="1052" r="9"/>
+  <circle class="pw-ln2" cx="1342" cy="1048" r="9"/>
+  <ellipse class="pw-ln2" cx="1330" cy="1082" rx="16" ry="8"/>
+
+  <!-- dimensions -->
+  <line class="pw-dim" x1="30" y1="1170" x2="1480" y2="1170"/>
+  <line class="pw-dim" x1="30" y1="1158" x2="30" y2="1182"/>
+  <line class="pw-dim" x1="1480" y1="1158" x2="1480" y2="1182"/>
+  <text class="pw-dimtxt" x="755" y="1212" text-anchor="middle">3.00 m</text>
+  <line class="pw-dim" x1="1510" y1="30" x2="1510" y2="1120"/>
+  <line class="pw-dim" x1="1498" y1="30" x2="1522" y2="30"/>
+  <line class="pw-dim" x1="1498" y1="1120" x2="1522" y2="1120"/>
+  <text class="pw-dimtxt" x="1536" y="580" text-anchor="middle" transform="rotate(-90 1536 580)">≈ 2.25 m</text>
+</svg>
+
+    <div class="legend">
+      <div><b data-i18n="leg.1t">Ventana real de despacho</b><span data-i18n="leg.1d">El único hueco de la pared: marco de madera, alféizar y las fundas de galletas a la vista.</span></div>
+      <div><b data-i18n="leg.2t">Cocina dibujada</b><span data-i18n="leg.2d">Campana, mueble, fregadero y repisa con el frasco de galletas — todo plano, sin volumen.</span></div>
+      <div><b data-i18n="leg.3t">Refrigeradora y espejo</b><span data-i18n="leg.3d">El módulo derecho, separado por una línea, con las fundas apoyadas en la base.</span></div>
+      <div><b data-i18n="leg.4t">Medidas</b><span data-i18n="leg.4d">3,00 m de ancho por ≈ 2,25 m de alto — las cotas van marcadas en el propio dibujo.</span></div>
+    </div>
+    <div class="note"><span data-i18n="stand.note"><b>La pared de 2 m</b> (la de fotos, con el horno dibujado y el marco vacío) todavía no está dibujada a escala: por ahora solo existe descrita en los prompts de imágenes.</span></div>
+  </div>
+</section>
+
+<!-- ============ LÍNEA DE TIEMPO ============ -->
+<section id="linea">
+  <div class="sec-head"><h2 data-i18n="tl.h">Línea de tiempo</h2><span class="count">7</span></div>
+  <p class="sec-sub" data-i18n="tl.sub">Las sesiones de trabajo sobre Anlevain, reconstruidas a partir de la fecha real de cada archivo. No hubo reuniones grabadas ni notas de reunión en este proyecto: todo el trabajo se hizo en sesiones de chat.</p>
+  <table class="tl">
+    <thead><tr><th data-i18n="tl.c1">Fecha</th><th data-i18n="tl.c2">Sesión</th><th data-i18n="tl.c3">Qué quedó</th></tr></thead>
+    <tbody>
+      <tr data-s="tarjeta regalo giftcard mayo"><td class="date">6 may 2026</td><td class="what" data-i18n="tl.1a">Tarjeta de regalo</td><td class="out" data-i18n="tl.1b">Diseño del reverso de la tarjeta que acompaña los pedidos de regalo.</td></tr>
+      <tr data-s="comandas automatización diagnóstico financiero junio análisis dashboard skill"><td class="date">9 jun 2026</td><td class="what" data-i18n="tl.2a">Comandas y diagnóstico financiero</td><td class="out" data-i18n="tl.2b">Doce comandas leídas y revisadas, hoja de códigos de cocina, filas de mayoreo, análisis financiero, presentación, dashboard y la skill de comandas empaquetada.</td></tr>
+      <tr data-s="libro unificado migración ventas gastos junio"><td class="date">10 jun 2026</td><td class="what" data-i18n="tl.3a">Libro unificado 2026</td><td class="out" data-i18n="tl.3b">Las 29 hojas migradas a una sola tabla de ventas y otra de gastos, con dashboard automático y una hoja de casos a revisar.</td></tr>
+      <tr data-s="etiqueta logo trazado identidad junio imprenta"><td class="date">16 jun 2026</td><td class="what" data-i18n="tl.4a">Identidad de la etiqueta</td><td class="out" data-i18n="tl.4b">Logo trazado a vector, etiqueta final aprobada y archivo con sangrado listo para imprenta.</td></tr>
+      <tr data-s="sitio web seis páginas español inglés julio publicado github pages"><td class="date">7 jul 2026</td><td class="what" data-i18n="tl.5a">Sitio web</td><td class="out" data-i18n="tl.5b">Sitio de seis páginas construido y publicado, en español con traducción al inglés, enlazado al catálogo de pedidos.</td></tr>
+      <tr data-s="stand feria art bazar pared prompts julio"><td class="date">8 jul 2026</td><td class="what" data-i18n="tl.6a">Stand Art Bazar</td><td class="out" data-i18n="tl.6b">Pared de servicio de 3 m dibujada a escala en vector, más los prompts para generar las imágenes del stand.</td></tr>
+      <tr data-s="centro proyecto hub organización julio carpeta drive"><td class="date">27 jul 2026</td><td class="what" data-i18n="tl.7a">Centro del proyecto</td><td class="out" data-i18n="tl.7b">Carpeta reorganizada en subcarpetas, carpeta de recursos en Drive, resumen en Word y PDF, y este centro publicado.</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3" data-i18n="tl.foot">7 sesiones de trabajo entre el 6 de mayo y el 27 de julio de 2026. Las fechas vienen de la última modificación de cada archivo, en hora de Ecuador (UTC−5).</td></tr></tfoot>
+  </table>
+</section>
+
+<!-- ============ ESTADO ============ -->
+<section id="estado">
+  <div class="sec-head"><h2 data-i18n="st.h">Estado del proyecto</h2></div>
+  <p class="sec-sub" data-i18n="st.sub">Dónde está cada frente de trabajo hoy. Abre cada tarjeta para ver cómo evolucionó.</p>
+  <div class="board">
+
+    <div class="col">
+      <h3><span class="dot d-ok"></span><span data-i18n="st.done">Hecho</span></h3>
+      <details><summary data-i18n="st.d1">Diagnóstico financiero</summary><div class="in" data-i18n="st.d1d"><ul><li>9 jun — informe en Word y PDF, más presentación de 9 diapositivas.</li><li>9 jun — dashboard interactivo con ingresos por canal.</li><li>Entregado y revisado.</li></ul></div></details>
+      <details><summary data-i18n="st.d2">Libro unificado construido</summary><div class="in" data-i18n="st.d2d"><ul><li>10 jun — todas las ventas y gastos de enero a junio migrados.</li><li>Nombres de producto normalizados a una lista canónica.</li><li>Totales verificados contra el resumen anterior.</li></ul></div></details>
+      <details><summary data-i18n="st.d3">Sitio web publicado</summary><div class="in" data-i18n="st.d3d"><ul><li>7 jul — seis páginas en vivo, español e inglés.</li><li>Todos los caminos de compra llevan al catálogo de Clickeame.</li></ul></div></details>
+      <details><summary data-i18n="st.d4">Etiqueta lista para imprenta</summary><div class="in" data-i18n="st.d4d"><ul><li>16 jun — logo trazado a vector.</li><li>16 jun — etiqueta final y archivo con sangrado.</li></ul></div></details>
+      <details><summary data-i18n="st.d5">Skill de comandas empaquetada</summary><div class="in" data-i18n="st.d5d"><ul><li>9 jun — reglas, códigos de sabor y precios por canal en un solo paquete reutilizable.</li></ul></div></details>
+    </div>
+
+    <div class="col">
+      <h3><span class="dot d-go"></span><span data-i18n="st.doing">En curso</span></h3>
+      <details><summary data-i18n="st.p1">Adopción del libro unificado</summary><div class="in" data-i18n="st.p1d"><ul><li>El libro existe y está migrado, pero la entrada nocturna todavía apunta a las hojas antiguas.</li><li>Siguiente paso: que las comandas se escriban directo en la tabla única de ventas.</li></ul></div></details>
+      <details><summary data-i18n="st.p2">Imágenes del stand</summary><div class="in" data-i18n="st.p2d"><ul><li>8 jul — pared de 3 m dibujada a escala y prompts escritos.</li><li>Falta generar las imágenes finales y dibujar la pared de 2 m a escala.</li></ul></div></details>
+      <details><summary data-i18n="st.p3">Centro del proyecto</summary><div class="in" data-i18n="st.p3d"><ul><li>27 jul — carpeta reorganizada, recursos en Drive, este centro publicado.</li><li>Pendiente: activar GitHub Pages en el repositorio de daveeedlr.</li></ul></div></details>
+    </div>
+
+    <div class="col">
+      <h3><span class="dot d-stop"></span><span data-i18n="st.block">Bloqueado</span></h3>
+      <details><summary data-i18n="st.b1">Hojas de ingresos por punto</summary><div class="in" data-i18n="st.b1d"><ul><li>Cada punto de venta tiene su propia pestaña en el libro de producción, que todavía no se ha compartido.</li><li>Sin ese libro abierto, las filas de mayoreo no se pueden escribir automáticamente.</li></ul></div></details>
+      <details><summary data-i18n="st.b2">Lista de puntos en el sitio</summary><div class="in" data-i18n="st.b2d"><ul><li>La página de puntos de venta se armó con la lista interna de mayoreo.</li><li>Ana Belén debe confirmar qué locales aparecen públicamente antes de difundir el sitio.</li></ul></div></details>
+    </div>
+
+    <div class="col">
+      <h3><span class="dot d-wait"></span><span data-i18n="st.wait">Pendiente</span></h3>
+      <details><summary data-i18n="st.w1">Hoja de envíos</summary><div class="in" data-i18n="st.w1d"><ul><li>Los envíos no se registran en la hoja de ingresos.</li><li>Falta decidir cómo tratar el caso en que el repartidor cobra en efectivo y el cliente transfiere.</li></ul></div></details>
+      <details><summary data-i18n="st.w2">Ventas sin marcar como pagadas</summary><div class="in" data-i18n="st.w2d"><ul><li>La migración encontró un bloque de ventas que nunca se marcó como cobrado — el detalle está en el informe y en la hoja REVISAR.</li></ul></div></details>
+      <details><summary data-i18n="st.w3">Sabor «torjera» sin identificar</summary><div class="in" data-i18n="st.w3d"><ul><li>Aparece escrito en una comanda del 9 de junio y no corresponde a ningún sabor conocido.</li></ul></div></details>
+      <details><summary data-i18n="st.w4">Limpieza de repositorios y copias</summary><div class="in" data-i18n="st.w4d"><ul><li>Existen dos repositorios con el mismo sitio; conviene dejar uno.</li><li>Quedan copias de prueba de las hojas y una versión rota del libro convertido.</li></ul></div></details>
+      <details><summary data-i18n="st.w5">Contenido del Mundial 2026</summary><div class="in" data-i18n="st.w5d"><ul><li>El combo mundialista aparece en menú, ocasiones y catering: es contenido de temporada y habrá que retirarlo.</li></ul></div></details>
+    </div>
+
+  </div>
+</section>
+
+<footer class="wrap">
+  <p><span data-i18n="foot.1">Centro del proyecto Anlevain — armado el 27 de julio de 2026.</span> <a href="https://drive.google.com/drive/folders/1SWU3jqrGl7jvD56yE5BhRl3QMuuVoIjs" target="_blank" rel="noopener"><span data-i18n="foot.2">Carpeta de recursos en Drive</span> ↗</a></p>
+  <p style="margin-top:6px" data-i18n="foot.3">Página pública: no contiene precios, cifras de venta ni datos internos. Todo eso vive en la carpeta de Drive y en el resumen de recursos.</p>
+</footer>
+</main>
+
+<script>
+/* ---------- theme ---------- */
+var root=document.documentElement, tBtn=document.getElementById('theme');
+try{var st=localStorage.getItem('anlv-theme'); if(st) root.setAttribute('data-theme',st);}catch(e){}
+tBtn.addEventListener('click',function(){
+  var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',n);
+  try{localStorage.setItem('anlv-theme',n);}catch(e){}
+});
+
+/* ---------- i18n ---------- */
+var EN={
+"brand.sub":"Project hub",
+"nav.overview":"Overview","nav.web":"Web & orders","nav.finance":"Finance","nav.ops":"Operations","nav.brand":"Brand","nav.stand":"Stand","nav.timeline":"Timeline","nav.status":"Status",
+"search.ph":"Search…",
+"hero.eyebrow":"Cuenca, Ecuador · small-batch cookies",
+"hero.h1":"The whole Anlevain project, in one place",
+"hero.p":"This hub gathers the work done for Anlevain: the public website, the redesign of the income and expense records, the nightly order-ticket automation, the packaging label identity, and the fair stand design. Every card links to the real file — in Drive, in Google Sheets, or published on the web.",
+"stat.res":"Resources catalogued","stat.files":"Files organized","stat.areas":"Work areas","stat.pages":"Website pages","stat.pdv":"Points of sale",
+"hero.note":"<b>How it's organized:</b> everything navigable (this hub) is published on GitHub Pages; internal files — spreadsheets, reports, the deck and the working notes — live in the Drive folder “Anlevain – Recursos del Proyecto”. No money figure appears on this page: it is public.",
+"web.h":"Website & ordering","web.sub":"The site is a showcase that funnels into the catalogue. Clickeame remains the only ordering system: prices and stock live there.",
+"tag.live":"Live site","tag.orders":"Ordering","tag.code":"Code","tag.interactive":"Interactive HTML","tag.print":"Printable HTML","tag.print2":"Print-ready","tag.label":"Label","tag.paper":"Stationery","tag.wip":"Process",
+"go.open":"Open","go.drive":"View in Drive","go.sheet":"Open sheet",
+"pill.acct":"Anlevain account","pill.local":"Local only",
+"c.site.t":"Public website","c.site.d":"Six pages — home, menu, occasions, catering, about and points of sale — in Spanish with built-in English translation. Every product leads to the ordering catalogue.",
+"c.click.t":"Clickeame catalogue","c.click.d":"The only ordering system. The website never duplicates prices or inventory: everything links here so there is a single source of truth.",
+"c.repo.t":"Website repository","c.repo.d":"The site's source: one HTML file per page, a single stylesheet, the translation dictionary and the product images. Publishing happens from here.",
+"fin.h":"Finance & controls","fin.sub":"The diagnosis of the income and expense file, and the new workbook that replaces it. The figures live inside the documents, not on this page.",
+"c.fin.t":"2026 financial analysis","c.fin.d":"January to June diagnosis: month-by-month growth, the split between direct and wholesale sales, concentration by point of sale, and why the old file was expensive to maintain.",
+"c.pres.t":"2026 presentation","c.pres.d":"Nine slides carrying the same diagnosis in meeting form: growth, channel mix, ranking of points of sale, risks and an action plan.",
+"c.libro.t":"Unified 2026 workbook","c.libro.d":"Replaces 29 tabs with one SALES table and one EXPENSES table, an automatic dashboard, prices that fill themselves in, and a REVIEW tab holding the doubtful cases from the migration.",
+"c.reorg.t":"Reorganized workbook (v1)","c.reorg.d":"The first redesign, before the unified workbook: monthly summary, ranking of points of sale and a sample of transactions. Kept as a record of how we got here.",
+"c.dash.t":"2026 dashboard","c.dash.d":"A page of charts that opens in the browser: monthly income by channel, the wholesale/direct split, and alerts per point of sale.",
+"ops.h":"Daily operations","ops.sub":"The nightly routine: photograph the day's order tickets and let the rows write themselves into the sheets, so María Fernanda only has to review.",
+"c.skill.t":"Order-ticket skill","c.skill.d":"The whole routine packaged: how to read a ticket, what goes to inventory versus income, the flavour codes and each point's price list. Installed once, reused every night.",
+"c.cod.t":"Kitchen codes","c.cod.d":"A sheet to tape up in the kitchen: the short code for each flavour and how to mark the minis. Writing “3 NU” on a ticket removes half the reading errors.",
+"c.rev.t":"Entry review (8–9 Jun)","c.rev.d":"That night's twelve tickets exactly as they were read, and the rows proposed for each sheet — the review step before anything is written live.",
+"c.may.t":"Wholesale point rows","c.may.d":"The rows that go to each point's tab — Gelatería, Crank, Chocolatería with its three sub-locations, Tody and Lorena Larriva — plus the rule for which channel uses which price list.",
+"brand.h":"Brand & design","brand.sub2":"The packaging label, the gift card and the fair stand. The original print files stay in the local folder; Drive holds reference copies.",
+"c.lab.t":"Final label","c.lab.d":"The approved version of the packaging label, after tracing the logo and settling the typography, illustration and contact band.",
+"c.bleed.t":"Label with bleed","c.bleed.d":"The same label with bleed margin, ready to send to the printer. The full-size original is in the local folder.",
+"c.gift.t":"Gift card (back)","c.gift.d":"The back of the card that goes with gift orders. This file was too large to upload to Drive: it lives only in the local folder.",
+"c.wall.t":"Stand: 3 m wall","c.wall.d":"The to-scale plan of the service wall: lamp, real serving window, extractor hood, cabinet, shelf and fridge, all drawn in black line on cream.",
+"c.prompt.t":"Stand image prompts","c.prompt.d":"The style block and five framings for generating the stand images — service wall, photo wall and bird's-eye — with the corrections it took to keep them consistent.",
+"c.iter.t":"Label & logo iterations","c.iter.d":"Thirty-eight side-by-side comparisons — typography tests, logo tracing, illustration and colour — kept in case a decision needs revisiting.",
+"empty":"No resource matches that search.",
+"stand.full":"View full screen","stand.h":"Art Bazar stand — service wall","stand.sub":"The real, to-scale drawing of the 3-metre wall. Everything drawn is black line on a cream panel; only the serving window, the wooden sill and the products are real.",
+"leg.1t":"Real serving window","leg.1d":"The only opening in the wall: wooden frame, sill, and the kraft bags of cookies on display.",
+"leg.2t":"Drawn kitchen","leg.2d":"Hood, cabinet, sink and shelf with the cookie jar — all flat, no volume.",
+"leg.3t":"Fridge and mirror","leg.3d":"The right-hand module, split off by a line, with bags resting at its base.",
+"leg.4t":"Dimensions","leg.4d":"3.00 m wide by ≈ 2.25 m tall — the dimension lines are marked on the drawing itself.",
+"stand.note":"<b>The 2 m wall</b> (the photo wall, with the drawn oven and the empty frame) has not been drawn to scale yet: for now it exists only as a description in the image prompts.",
+"tl.h":"Timeline","tl.sub":"The work sessions on Anlevain, reconstructed from each file's real date. There were no recorded meetings or meeting notes on this project: all the work happened in chat sessions.",
+"tl.c1":"Date","tl.c2":"Session","tl.c3":"What came out of it",
+"tl.1a":"Gift card","tl.1b":"Design of the back of the card that goes with gift orders.",
+"tl.2a":"Order tickets and financial diagnosis","tl.2b":"Twelve tickets read and reviewed, kitchen code sheet, wholesale rows, financial analysis, presentation, dashboard, and the order-ticket skill packaged.",
+"tl.3a":"Unified 2026 workbook","tl.3b":"The 29 tabs migrated into one sales table and one expenses table, with an automatic dashboard and a tab of cases to review.",
+"tl.4a":"Label identity","tl.4b":"Logo traced to vector, final label approved, and a bleed file ready for the printer.",
+"tl.5a":"Website","tl.5b":"A six-page site built and published, in Spanish with English translation, linked to the ordering catalogue.",
+"tl.6a":"Art Bazar stand","tl.6b":"The 3 m service wall drawn to scale in vector, plus the prompts for generating the stand images.",
+"tl.7a":"Project hub","tl.7b":"Folder reorganized into subfolders, a resources folder in Drive, a summary in Word and PDF, and this hub published.",
+"tl.foot":"7 work sessions between 6 May and 27 July 2026. Dates come from each file's last modification, in Ecuador time (UTC−5).",
+"st.h":"Project status","st.sub":"Where each front of work stands today. Open a card to see how it evolved.",
+"st.done":"Done","st.doing":"In progress","st.block":"Blocked","st.wait":"Pending",
+"st.d1":"Financial diagnosis","st.d1d":"<ul><li>9 Jun — report in Word and PDF, plus a 9-slide deck.</li><li>9 Jun — interactive dashboard of income by channel.</li><li>Delivered and reviewed.</li></ul>",
+"st.d2":"Unified workbook built","st.d2d":"<ul><li>10 Jun — all sales and expenses from January to June migrated.</li><li>Product names normalized to one canonical list.</li><li>Totals verified against the previous summary.</li></ul>",
+"st.d3":"Website published","st.d3d":"<ul><li>7 Jul — six pages live, Spanish and English.</li><li>Every path to purchase leads to the Clickeame catalogue.</li></ul>",
+"st.d4":"Label ready for print","st.d4d":"<ul><li>16 Jun — logo traced to vector.</li><li>16 Jun — final label and bleed file.</li></ul>",
+"st.d5":"Order-ticket skill packaged","st.d5d":"<ul><li>9 Jun — rules, flavour codes and per-channel prices in one reusable package.</li></ul>",
+"st.p1":"Adopting the unified workbook","st.p1d":"<ul><li>The workbook exists and is migrated, but nightly entry still points at the old sheets.</li><li>Next step: write order tickets straight into the single sales table.</li></ul>",
+"st.p2":"Stand images","st.p2d":"<ul><li>8 Jul — 3 m wall drawn to scale and prompts written.</li><li>Still to do: generate the final images and draw the 2 m wall to scale.</li></ul>",
+"st.p3":"Project hub","st.p3d":"<ul><li>27 Jul — folder reorganized, resources in Drive, this hub published.</li><li>Outstanding: switch on GitHub Pages in the daveeedlr repository.</li></ul>",
+"st.b1":"Per-point income sheets","st.b1d":"<ul><li>Each point of sale has its own tab in the production workbook, which has not been shared yet.</li><li>Without that workbook open, wholesale rows cannot be written automatically.</li></ul>",
+"st.b2":"Points-of-sale list on the site","st.b2d":"<ul><li>The points-of-sale page was built from the internal wholesale list.</li><li>Ana Belén needs to confirm which shops appear publicly before the site is promoted.</li></ul>",
+"st.w1":"Shipping sheet","st.w1d":"<ul><li>Deliveries are not recorded in the income sheet.</li><li>Still to decide how to handle the case where the driver takes cash and the client transfers.</li></ul>",
+"st.w2":"Sales never marked as paid","st.w2d":"<ul><li>The migration found a block of sales that was never marked as collected — the detail is in the report and in the REVIEW tab.</li></ul>",
+"st.w3":"Unidentified “torjera” flavour","st.w3d":"<ul><li>It appears written on a 9 June ticket and matches no known flavour.</li></ul>",
+"st.w4":"Cleaning up repos and copies","st.w4d":"<ul><li>Two repositories hold the same site; one should be kept.</li><li>Test copies of the sheets and a broken converted workbook are still around.</li></ul>",
+"st.w5":"2026 World Cup content","st.w5d":"<ul><li>The World Cup combo appears on menu, occasions and catering: it is seasonal and will need removing.</li></ul>",
+"foot.1":"Anlevain project hub — assembled 27 July 2026.","foot.2":"Resources folder in Drive",
+"foot.3":"Public page: it holds no prices, sales figures or internal data. All of that lives in the Drive folder and in the resource summary."
+};
+var ES={}, lang='es';
+document.querySelectorAll('[data-i18n]').forEach(function(el){ES[el.dataset.i18n]=el.innerHTML;});
+document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ES[el.dataset.i18nPh]=el.placeholder;});
+function setLang(l){
+  lang=l; var d=(l==='en')?EN:ES;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){var v=d[el.dataset.i18n]; if(v!=null) el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var v=d[el.dataset.i18nPh]; if(v!=null) el.placeholder=v;});
+  document.documentElement.lang=l;
+  document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);});
+  try{localStorage.setItem('anlv-lang',l);}catch(e){}
+}
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+try{var sl=localStorage.getItem('anlv-lang'); if(sl==='en') setLang('en');}catch(e){}
+
+/* ---------- search ---------- */
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();
+  document.body.classList.toggle('searching',!!v);
+  var anyCard=false;
+  document.querySelectorAll('.card').forEach(function(c){
+    var hay=(c.dataset.s+' '+c.textContent).toLowerCase();
+    var hit=!v||hay.indexOf(v)>-1;
+    c.hidden=!hit; if(hit) anyCard=true;
+  });
+  document.querySelectorAll('.tl tbody tr').forEach(function(r){
+    var hay=(r.dataset.s+' '+r.textContent).toLowerCase();
+    r.hidden=!!v&&hay.indexOf(v)<0;
+  });
+  document.querySelectorAll('.empty').forEach(function(e){e.classList.toggle('show',!!v&&!anyCard);});
+  document.querySelectorAll('section[id]').forEach(function(s){
+    var cards=s.querySelectorAll('.card');
+    if(cards.length) s.hidden=!!v&&![].slice.call(cards).some(function(c){return !c.hidden;});
+  });
+});
+
+/* ---------- tab highlight ---------- */
+var links={}; document.querySelectorAll('#tabs a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      for(var k in links) links[k].classList.remove('on');
+      if(links[e.target.id]) links[e.target.id].classList.add('on');
+    }
+  });
+},{rootMargin:'-64px 0px -62% 0px',threshold:0});
+document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+</script>
+</body>
+</html>
