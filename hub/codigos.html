@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+
+<title>Anlevain — Códigos de cocina</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Arial, sans-serif; color: #1a1a1a; margin: 0; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: #666; font-size: 12px; margin: 0 0 16px; }
+  .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
+  .col { flex: 1; min-width: 260px; }
+  h2 { font-size: 14px; background: #2b2b2b; color: #fff; padding: 5px 9px; border-radius: 4px; margin: 14px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 3px 8px; border-bottom: 1px solid #e3e3e3; text-align: left; }
+  th { font-size: 11px; text-transform: uppercase; color: #888; }
+  .code { font-weight: 700; font-family: "SF Mono", Menlo, monospace; width: 54px; }
+  .price { text-align: right; color: #444; white-space: nowrap; }
+  .note { background: #fff7e6; border: 1px solid #f0d488; border-radius: 6px; padding: 10px 12px; font-size: 12.5px; margin-top: 16px; }
+  @media print { body { padding: 8px; } .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<style>@media print{.nohide-back{display:none}}</style><div class="nohide-back" style="max-width:1180px;margin:0 auto 14px;font:14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+<a href="index.html" style="color:#9F703D;font-weight:600;text-decoration:none">&#8592; Volver al centro del proyecto</a> &nbsp;·&nbsp; <a href="#" onclick="window.print();return false" style="color:#9F703D;font-weight:600;text-decoration:none">Imprimir esta hoja</a></div>
+  <h1>Anlevain · Códigos de cocina para comandas</h1>
+  <p class="sub">Escribe el <b>código</b> + cantidad en cada comanda (ej. <b>3 NU</b> = 3 Nutella). Para mini, agrega <b>m</b> (ej. <b>NUm</b> = Nutella mini). Borrador v1 — ajústalo a tu gusto.</p>
+
+  <div class="wrap">
+    <div class="col">
+      <h2>Galletas normales</h2>
+      <table>
+        <tr><th class="code">Cód.</th><th>Sabor</th><th class="price">Precio</th></tr>
+        <tr><td class="code">CC</td><td>Chocochip</td><td class="price">$1,65</td></tr>
+        <tr><td class="code">TC</td><td>Triple chocolate</td><td class="price">$1,75</td></tr>
+        <tr><td class="code">NU</td><td>Nutella</td><td class="price">$1,70</td></tr>
+        <tr><td class="code">SM</td><td>Smore</td><td class="price">$1,70</td></tr>
+        <tr><td class="code">KB</td><td>Kinder Bueno</td><td class="price">$2,30</td></tr>
+        <tr><td class="code">LJ</td><td>Limón y jengibre</td><td class="price">$1,80</td></tr>
+        <tr><td class="code">DB</td><td>Dubai</td><td class="price">$4,70</td></tr>
+        <tr><td class="code">TP</td><td>Thumbprint</td><td class="price">$2,50</td></tr>
+        <tr><td class="code">GT</td><td>Galleta tiramisú</td><td class="price">$2,50</td></tr>
+        <tr><td class="code">PL</td><td>Planas</td><td class="price">$1,65</td></tr>
+        <tr><td class="code">BL</td><td>Blondie</td><td class="price">$2,50</td></tr>
+        <tr><td class="code">TB</td><td>Toffee bar</td><td class="price">$2,50</td></tr>
+        <tr><td class="code">BR</td><td>Brownie</td><td class="price">$2,60</td></tr>
+        <tr><td class="code">DM</td><td>Dominique</td><td class="price">$1,65</td></tr>
+        <tr><td class="code">VG</td><td>Galletas veganas</td><td class="price">$1,00</td></tr>
+      </table>
+    </div>
+
+    <div class="col">
+      <h2>Mini (agrega «m»)</h2>
+      <table>
+        <tr><th class="code">Cód.</th><th>Sabor</th><th class="price">Precio</th></tr>
+        <tr><td class="code">CCm</td><td>Chocochip mini</td><td class="price">$0,85</td></tr>
+        <tr><td class="code">TCm</td><td>Triple chocolate mini</td><td class="price">$0,90</td></tr>
+        <tr><td class="code">NUm</td><td>Nutella (&amp; sal) mini</td><td class="price">$0,85</td></tr>
+        <tr><td class="code">SMm</td><td>Smore mini</td><td class="price">$0,85</td></tr>
+        <tr><td class="code">KBm</td><td>Kinder mini</td><td class="price">$1,15</td></tr>
+        <tr><td class="code">LJm</td><td>Limón y jengibre mini</td><td class="price">$0,90</td></tr>
+        <tr><td class="code">TPm</td><td>Thumbprint mini</td><td class="price">$1,25</td></tr>
+        <tr><td class="code">GTm</td><td>Galleta tiramisú mini</td><td class="price">$1,25</td></tr>
+      </table>
+
+      <h2>Mayoreo / pasteles</h2>
+      <table>
+        <tr><th class="code">Cód.</th><th>Sabor</th><th class="price">Precio</th></tr>
+        <tr><td class="code">CH</td><td>Chocochorrera («chorreras»)</td><td class="price">—</td></tr>
+        <tr><td class="code">NE</td><td>Nenas</td><td class="price">—</td></tr>
+        <tr><td class="code">PV</td><td>Polvorones</td><td class="price">—</td></tr>
+        <tr><td class="code">PP</td><td>Pizza pistacho</td><td class="price">$15,60</td></tr>
+        <tr><td class="code">RG</td><td>Rogel</td><td class="price">$27,50</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Para que la foto salga bien:</b> escribe arriba la <b>fecha</b>, el <b>nombre del cliente</b> (o el punto: Centro, Tarqui, Gelatería…), y la <b>forma de pago</b> (efectivo / transferencia / crédito). Una galleta por línea: <b>cantidad + código</b>. Si hay envío, anótalo aparte (ej. <i>+ envío $3</i>).
+  </div>
+</body>
+</html>

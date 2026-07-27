@@ -92,6 +92,15 @@ html[data-theme="dark"] .stat.hi .l{opacity:.75}
 .card h3{font-size:16.5px}
 .card p{font-size:13.8px;color:var(--muted);flex:1}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:11px;border-top:1px solid var(--line)}
+.where{font-size:11.5px;color:var(--muted);font-family:var(--mono);margin-top:8px;opacity:.9}
+.go-off{font-size:13.5px;font-weight:600;color:var(--muted)}
+.chip{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;flex-shrink:0}
+.chip-web{background:var(--brand);color:#fff}
+html[data-theme="dark"] .chip-web{color:#191310}
+.chip-drive{background:var(--cream-2);color:var(--brand);border-color:var(--line)}
+.chip-dl{background:transparent;color:var(--muted);border-color:var(--line)}
+.chip-local{background:#F2E6D2;color:#8A6B2E}
+html[data-theme="dark"] .chip-local{background:#33291F;color:var(--gold)}
 .go{font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
 .loc{font-size:11px;color:var(--muted);font-family:var(--mono)}
 .pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:var(--cream-2);color:var(--muted)}
@@ -134,6 +143,8 @@ details .in ul{margin:7px 0 0;padding-left:15px}
 details .in li{margin-bottom:4px}
 
 /* ---------- Misc ---------- */
+.chiplegend{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.chiplegend em{font-style:normal;margin-right:10px}
 .note{background:var(--cream-2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:13px 16px;font-size:13.5px;color:var(--muted);margin-top:18px}
 .note b{color:var(--cocoa)}
 .empty{display:none;text-align:center;color:var(--muted);padding:34px 0;font-size:14.5px}
@@ -199,6 +210,11 @@ footer a{font-weight:600}
     <div class="stat"><div class="n">15</div><div class="l" data-i18n="stat.pdv">Puntos de venta</div></div>
   </div>
   <div class="note" data-i18n="hero.note"><b>Cómo está organizado:</b> lo navegable (este centro) se publica en GitHub Pages; los archivos internos — hojas de cálculo, informes, la presentación y las notas de trabajo — viven en la carpeta de Drive «Anlevain – Recursos del Proyecto». En esta página no aparece ninguna cifra de dinero: es pública.</div>
+<div class="chiplegend"><span data-i18n="legend.intro">Qué hace cada enlace:</span>
+<span class="chip chip-web" data-i18n="chip.web">Web</span><em data-i18n="legend.web">se abre como página</em>
+<span class="chip chip-drive" data-i18n="chip.drive">Drive</span><em data-i18n="legend.drive">se abre en Google Drive</em>
+<span class="chip chip-dl" data-i18n="chip.dl">Descarga</span><em data-i18n="legend.dl">se descarga el archivo</em>
+<span class="chip chip-local" data-i18n="chip.local">Solo local</span><em data-i18n="legend.local">está en la carpeta del Mac</em></div>
 </section>
 
 <!-- ============ SITIO Y PEDIDOS ============ -->
@@ -213,7 +229,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.live">Sitio en vivo</span>
         <h3 data-i18n="c.site.t">Sitio web público</h3>
         <p data-i18n="c.site.d">Seis páginas — inicio, menú, ocasiones, catering, nosotros y puntos de venta — en español con traducción al inglés integrada. Cada producto lleva al catálogo de pedidos.</p>
-        <div class="card-foot"><a class="go" href="https://daviddlr-lab.github.io/anlevain-website/" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="loc">anlevain-website/</span></div>
+        <div class="where">anlevain-website/</div><div class="card-foot"><a class="go" href="https://daviddlr-lab.github.io/anlevain-website/" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="chip chip-web" data-i18n="chip.web">Web</span></div>
       </div>
     </article>
 
@@ -223,7 +239,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.orders">Pedidos</span>
         <h3 data-i18n="c.click.t">Catálogo Clickeame</h3>
         <p data-i18n="c.click.d">El único sistema de pedidos. El sitio web no duplica precios ni inventario: todo enlaza aquí para que solo exista una fuente de verdad.</p>
-        <div class="card-foot"><a class="go" href="https://m.clickeame.app/menu/anlevain" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="loc">clickeame.app</span></div>
+        <div class="where">clickeame.app</div><div class="card-foot"><a class="go" href="https://m.clickeame.app/menu/anlevain" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="chip chip-web" data-i18n="chip.web">Web</span></div>
       </div>
     </article>
 
@@ -233,7 +249,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.code">Código</span>
         <h3 data-i18n="c.repo.t">Repositorio del sitio</h3>
         <p data-i18n="c.repo.d">Código fuente del sitio: HTML por página, una hoja de estilos, el diccionario de traducción y las imágenes de producto. Desde aquí se publica.</p>
-        <div class="card-foot"><a class="go" href="https://github.com/daveeedlr/anlevain-website" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="loc">github.com</span></div>
+        <div class="where">github.com</div><div class="card-foot"><a class="go" href="https://github.com/daveeedlr/anlevain-website" target="_blank" rel="noopener"><span data-i18n="go.open">Abrir</span> ↗</a><span class="chip chip-web" data-i18n="chip.web">Web</span></div>
       </div>
     </article>
 
@@ -252,7 +268,7 @@ footer a{font-weight:600}
         <span class="tag">DOCX · PDF</span>
         <h3 data-i18n="c.fin.t">Análisis financiero 2026</h3>
         <p data-i18n="c.fin.d">Diagnóstico de enero a junio: crecimiento por mes, reparto entre venta directa y mayoreo, concentración por punto de venta y por qué el archivo anterior costaba mantener.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/11Il_0qHkDc9rChzzPojMWbdd95R3RVuZ/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+        <div class="where">finanzas/</div><div class="card-foot"><a class="go" href="https://drive.google.com/file/d/11Il_0qHkDc9rChzzPojMWbdd95R3RVuZ/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -262,7 +278,7 @@ footer a{font-weight:600}
         <span class="tag">PPTX · SLIDES</span>
         <h3 data-i18n="c.pres.t">Presentación 2026</h3>
         <p data-i18n="c.pres.d">Nueve diapositivas con el mismo diagnóstico en formato de reunión: crecimiento, mezcla de canales, ranking de puntos, riesgos y plan de acción.</p>
-        <div class="card-foot"><a class="go" href="https://docs.google.com/presentation/d/1rd_AZ7bgZtR_YzTf-W_dddo65CcxD9sHCDofuyazs1A/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+        <div class="where">finanzas/</div><div class="card-foot"><a class="go" href="https://docs.google.com/presentation/d/1rd_AZ7bgZtR_YzTf-W_dddo65CcxD9sHCDofuyazs1A/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -272,7 +288,7 @@ footer a{font-weight:600}
         <span class="tag">GOOGLE SHEETS</span>
         <h3 data-i18n="c.libro.t">Libro unificado 2026</h3>
         <p data-i18n="c.libro.d">Reemplaza las 29 hojas por una sola tabla de VENTAS y otra de GASTOS, con dashboard automático, precios que se autocompletan y una hoja REVISAR con los casos dudosos de la migración.</p>
-        <div class="card-foot"><a class="go" href="https://docs.google.com/spreadsheets/d/17-6SFZn1RrexByf5oSxALXqknzwb7XUENrJoManURnw/edit" target="_blank" rel="noopener"><span data-i18n="go.sheet">Abrir hoja</span> ↗</a><span class="pill" data-i18n="pill.acct">Cuenta Anlevain</span></div>
+        <div class="card-foot"><a class="go" href="https://docs.google.com/spreadsheets/d/17-6SFZn1RrexByf5oSxALXqknzwb7XUENrJoManURnw/edit" target="_blank" rel="noopener"><span data-i18n="go.sheet">Abrir hoja</span> ↗</a><span class="pill" data-i18n="pill.acct">Cuenta Anlevain</span><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -282,7 +298,7 @@ footer a{font-weight:600}
         <span class="tag">XLSX · SHEETS</span>
         <h3 data-i18n="c.reorg.t">Libro reorganizado (v1)</h3>
         <p data-i18n="c.reorg.d">El primer rediseño, anterior al libro unificado: resumen mensual, ranking de puntos de venta y una muestra de transacciones. Se conserva como referencia del camino recorrido.</p>
-        <div class="card-foot"><a class="go" href="https://docs.google.com/spreadsheets/d/1Jk6nFMyvhm50w6xIh67n0zKYNJAyaQUqU9rOymh-5F4/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+        <div class="where">finanzas/</div><div class="card-foot"><a class="go" href="https://docs.google.com/spreadsheets/d/1Jk6nFMyvhm50w6xIh67n0zKYNJAyaQUqU9rOymh-5F4/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -292,7 +308,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.interactive">HTML interactivo</span>
         <h3 data-i18n="c.dash.t">Dashboard 2026</h3>
         <p data-i18n="c.dash.d">Página con gráficos que se abren en el navegador: ingresos mensuales por canal, reparto entre mayoreo y venta directa, y alertas por punto de venta.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1k0C9rNhRLsCcEivWmGX8eA_Uovzg3e94/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">finanzas/</span></div>
+        <div class="where">finanzas/</div><div class="card-foot"><a class="go" href="dashboard.html"><span data-i18n="go.openHere">Abrir el dashboard</span> ↗</a><span class="chip chip-web" data-i18n="chip.web">Web</span></div>
       </div>
     </article>
 
@@ -311,7 +327,7 @@ footer a{font-weight:600}
         <span class="tag">SKILL</span>
         <h3 data-i18n="c.skill.t">Skill de comandas</h3>
         <p data-i18n="c.skill.d">La rutina completa empaquetada: cómo leer una comanda, qué va a inventario y qué a ingresos, los códigos de sabor y los precios de cada punto. Se instala una vez y se reutiliza cada noche.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1LGLlXAr7U7PvSJswktc9O5xA6buMmT1e/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+        <div class="where">comandas/</div><div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1LGLlXAr7U7PvSJswktc9O5xA6buMmT1e/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-dl" data-i18n="chip.dl">Descarga</span></div>
       </div>
     </article>
 
@@ -321,7 +337,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.print">HTML imprimible</span>
         <h3 data-i18n="c.cod.t">Códigos de cocina</h3>
         <p data-i18n="c.cod.d">Hoja para pegar en la cocina: la abreviatura de cada sabor y cómo marcar las mini. Escribir «3 NU» en la comanda evita la mitad de los errores de lectura.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1NwvAvln-eYgrchhm8ZPTENlTI_nOt6ef/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+        <div class="where">comandas/</div><div class="card-foot"><a class="go" href="codigos.html"><span data-i18n="go.openSheet">Abrir la hoja</span> ↗</a><span class="chip chip-web" data-i18n="chip.web">Web</span></div>
       </div>
     </article>
 
@@ -331,7 +347,7 @@ footer a{font-weight:600}
         <span class="tag">MARKDOWN</span>
         <h3 data-i18n="c.rev.t">Revisión de entrada (8–9 jun)</h3>
         <p data-i18n="c.rev.d">Las doce comandas de esa noche tal como se leyeron, y las filas propuestas para cada hoja — el paso de revisión antes de escribir nada en vivo.</p>
-        <div class="card-foot"><a class="go" href="https://docs.google.com/document/d/1bdHs4DpfKMHLkcU2LiGZe9W3CUFTabHd3OmkwaVD1MQ/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+        <div class="where">comandas/</div><div class="card-foot"><a class="go" href="https://docs.google.com/document/d/1bdHs4DpfKMHLkcU2LiGZe9W3CUFTabHd3OmkwaVD1MQ/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -341,7 +357,7 @@ footer a{font-weight:600}
         <span class="tag">MARKDOWN</span>
         <h3 data-i18n="c.may.t">Filas de puntos de mayoreo</h3>
         <p data-i18n="c.may.d">Las filas que van a la pestaña de cada punto — Gelatería, Crank, Chocolatería con sus tres sublocales, Tody y Lorena Larriva — con la regla de qué canal usa qué lista de precios.</p>
-        <div class="card-foot"><a class="go" href="https://docs.google.com/document/d/1EQT8LmmI3C3t3OFKM-IJ9UsFPEND1PSW-p4lDNkkqYU/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">comandas/</span></div>
+        <div class="where">comandas/</div><div class="card-foot"><a class="go" href="https://docs.google.com/document/d/1EQT8LmmI3C3t3OFKM-IJ9UsFPEND1PSW-p4lDNkkqYU/edit" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -360,7 +376,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.label">Etiqueta</span>
         <h3 data-i18n="c.lab.t">Etiqueta final</h3>
         <p data-i18n="c.lab.d">La versión aprobada de la etiqueta del empaque, después de trazar el logo y ajustar tipografía, ilustración y banda de contacto.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1Dy8DuAG-_klo6c_3gIwyTFowqIjf_Ie7/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/etiqueta/</span></div>
+        <div class="where">marca/etiqueta/</div><div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1Dy8DuAG-_klo6c_3gIwyTFowqIjf_Ie7/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -370,7 +386,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.print2">Para imprenta</span>
         <h3 data-i18n="c.bleed.t">Etiqueta con sangrado</h3>
         <p data-i18n="c.bleed.d">La misma etiqueta con margen de sangrado, lista para enviar a imprimir. El archivo original a tamaño completo está en la carpeta local.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1RO6MEP_vk6GC4BCmjGVmMGoQXjlIacrv/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/etiqueta/</span></div>
+        <div class="where">marca/etiqueta/</div><div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1RO6MEP_vk6GC4BCmjGVmMGoQXjlIacrv/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -380,7 +396,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.paper">Papelería</span>
         <h3 data-i18n="c.gift.t">Tarjeta de regalo (reverso)</h3>
         <p data-i18n="c.gift.d">El reverso de la tarjeta que acompaña los pedidos de regalo. Este archivo no se pudo subir a Drive por su tamaño: vive solo en la carpeta local.</p>
-        <div class="card-foot"><span class="loc">marca/tarjetas/</span><span class="pill local" data-i18n="pill.local">Solo local</span></div>
+        <div class="where">marca/tarjetas/</div><div class="card-foot"><span class="go go-off" data-i18n="go.none">Sin enlace</span><span class="chip chip-local" data-i18n="chip.local">Solo local</span></div>
       </div>
     </article>
 
@@ -390,7 +406,7 @@ footer a{font-weight:600}
         <span class="tag">SVG</span>
         <h3 data-i18n="c.wall.t">Stand: pared de 3 m</h3>
         <p data-i18n="c.wall.d">El plano a escala de la pared de servicio: lámpara, ventana real de despacho, campana extractora, mueble, repisa y refrigeradora, todo dibujado a línea negra sobre crema.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/19gli96o2lKOFSZDN4o1eve5msSaAW_lD/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/stand/</span></div>
+        <div class="where">marca/stand/</div><div class="card-foot"><a class="go" href="stand.html"><span data-i18n="go.openDraw">Ver el plano</span> ↗</a><span class="chip chip-web" data-i18n="chip.web">Web</span></div>
       </div>
     </article>
 
@@ -400,7 +416,7 @@ footer a{font-weight:600}
         <span class="tag">MARKDOWN</span>
         <h3 data-i18n="c.prompt.t">Prompts de imágenes del stand</h3>
         <p data-i18n="c.prompt.d">El bloque de estilo y los cinco encuadres para generar las imágenes del stand — pared de servicio, pared de fotos y vista aérea — con las correcciones que hicieron falta para que salieran consistentes.</p>
-        <div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1-yml1eIuHszo5YwUw9AGSvxuN9zgIvcs/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="loc">marca/stand/</span></div>
+        <div class="where">marca/stand/</div><div class="card-foot"><a class="go" href="https://drive.google.com/file/d/1-yml1eIuHszo5YwUw9AGSvxuN9zgIvcs/view" target="_blank" rel="noopener"><span data-i18n="go.drive">Ver en Drive</span> ↗</a><span class="chip chip-drive" data-i18n="chip.drive">Drive</span></div>
       </div>
     </article>
 
@@ -410,7 +426,7 @@ footer a{font-weight:600}
         <span class="tag" data-i18n="tag.wip">Proceso</span>
         <h3 data-i18n="c.iter.t">Iteraciones de etiqueta y logo</h3>
         <p data-i18n="c.iter.d">Treinta y ocho comparaciones lado a lado — pruebas de tipografía, trazado del logo, ilustración y color — guardadas por si hay que retomar una decisión.</p>
-        <div class="card-foot"><span class="loc">marca/etiqueta/iteraciones/</span><span class="pill local" data-i18n="pill.local">Solo local</span></div>
+        <div class="where">marca/etiqueta/iteraciones/</div><div class="card-foot"><span class="go go-off" data-i18n="go.none">Sin enlace</span><span class="chip chip-local" data-i18n="chip.local">Solo local</span></div>
       </div>
     </article>
 
@@ -636,6 +652,9 @@ tBtn.addEventListener('click',function(){
 
 /* ---------- i18n ---------- */
 var EN={
+"go.openHere":"Open the dashboard","go.openSheet":"Open the sheet","go.openDraw":"View the drawing","go.none":"No link",
+"chip.web":"Web","chip.drive":"Drive","chip.dl":"Download","chip.local":"Local only",
+"legend.intro":"What each link does:","legend.web":"opens as a page","legend.drive":"opens in Google Drive","legend.dl":"downloads the file","legend.local":"lives in the Mac folder",
 "brand.sub":"Project hub",
 "nav.overview":"Overview","nav.web":"Web & orders","nav.finance":"Finance","nav.ops":"Operations","nav.brand":"Brand","nav.stand":"Stand","nav.timeline":"Timeline","nav.status":"Status",
 "search.ph":"Search…",
